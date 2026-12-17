@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cpkk7lwyv443c"]
+
+[ext_resource type="Script" uid="uid://cq6b46kmrp3se" path="res://scripts/collectable.gd" id="1_llfh3"]
+[ext_resource type="Texture2D" uid="uid://dpw2tctl68atj" path="res://icon.svg" id="1_ti8a4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_llfh3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ti8a4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dnya4"]
+size = Vector2(32, 32)
+
+[node name="Collectable" type="Area2D" unique_id=1548169914]
+script = ExtResource("1_llfh3")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1782577002]
+texture_filter = 1
+scale = Vector2(0.25, 0.25)
+sprite_frames = SubResource("SpriteFrames_llfh3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=689599924]
+shape = SubResource("RectangleShape2D_dnya4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

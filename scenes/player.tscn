@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://k5khlw1lrgr6"]
 
 [ext_resource type="Texture2D" uid="uid://dpw2tctl68atj" path="res://icon.svg" id="1_4flbx"]
-[ext_resource type="Script" uid="uid://ccn85qluk116p" path="res://scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://dsvvc1ipnf18h" path="res://scripts/player.gd" id="1_g2els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vy8mv"]
 size = Vector2(129, 130)
@@ -18,8 +18,9 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=347898811]
-position = Vector2(0, 2)
-script = ExtResource("1_onrkg")
+motion_mode = 1
+script = ExtResource("1_g2els")
+metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1090545731]
 shape = SubResource("RectangleShape2D_vy8mv")

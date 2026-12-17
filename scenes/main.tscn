@@ -1,36 +1,18 @@
 [gd_scene format=3 uid="uid://fe3u6uey84ek"]
 
-[ext_resource type="Texture2D" uid="uid://dpw2tctl68atj" path="res://icon.svg" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bub4y5q66p2f1" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://cpkk7lwyv443c" path="res://scenes/collectable.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://k5khlw1lrgr6" path="res://scenes/player.tscn" id="2_0xm2m"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
-size = Vector2(736.5, 120)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_h2yge"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_ig7tw")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[ext_resource type="PackedScene" uid="uid://3x0446wfub2l" path="res://scenes/levels/level1.tscn" id="4_jyhfs"]
 
 [node name="Main" type="Node2D" unique_id=1404995207]
+script = ExtResource("1_sugp2")
 
 [node name="Player" parent="." unique_id=347898811 instance=ExtResource("2_0xm2m")]
-position = Vector2(359, 71)
+position = Vector2(535, 298)
+scale = Vector2(0.3, 0.3)
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1497160290]
-position = Vector2(-7, 315)
-metadata/_edit_group_ = true
+[node name="Collectable" parent="." unique_id=1548169914 instance=ExtResource("2_0wfyh")]
+position = Vector2(641, 387)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1782688258]
-position = Vector2(463.75, 272)
-shape = SubResource("RectangleShape2D_0xm2m")
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="StaticBody2D" unique_id=2068272404]
-position = Vector2(472.5, 274)
-scale = Vector2(5.9140625, 1)
-sprite_frames = SubResource("SpriteFrames_h2yge")
+[node name="LevelRoot" parent="." unique_id=1404369781 instance=ExtResource("4_jyhfs")]
