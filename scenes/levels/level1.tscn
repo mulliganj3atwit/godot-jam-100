@@ -18,7 +18,6 @@ shape = SubResource("RectangleShape2D_83ld5")
 
 [node name="Player" parent="." unique_id=347898811 instance=ExtResource("1_x6ivy")]
 position = Vector2(584, 302)
-scale = Vector2(0.3, 0.3)
 
 [node name="Collectables" type="Node2D" parent="." unique_id=1244922460]
 
