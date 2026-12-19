@@ -2,12 +2,24 @@ extends Node2D
 
 var level: int = 1
 var current_level_root: Node = null
+var qtes_passed: int = 0
+@export var required_qtes: int = 1
+
+const LEVEL_INSTRUCTIONS: Dictionary = {
+	1: "Lay %d/%d eggs before the time runs out!",
+	2: "Convince your fellow chickens to join your revolution: %d/%d"
+}
 
 @onready var qte_scene: Control = $QTELayer/QteScene
+@onready var timer_label: Label = $HUDLayer/TimerLabel
+@onready var level_timer: Timer = $LevelTimer
+@onready var instructions: Label = $HUDLayer/Instructions
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	qte_scene.sequence_finished.connect(_on_qte_sequence_finished)
+	level_timer.timeout.connect(_on_level_timer_timeout)
 	current_level_root = get_node("LevelRoot")
 	_load_level(level)
 
@@ -24,36 +36,56 @@ func _load_level(level_number: int) -> void:
 		level_number = 1
 		level = 1
 	
+	qtes_passed = 0
+	
 	# Change level
 	var level_path = "res://scenes/levels/level%s.tscn" % level_number
 	current_level_root = load(level_path).instantiate()
 	add_child(current_level_root)
 	current_level_root.name = "LevelRoot"
 	_setup_level(current_level_root)
+	_update_instructions()
+	
+	level_timer.start()
 	
 
 func _setup_level(level_root: Node) -> void:
-	
-	#connect exit
-	var exit = level_root.get_node_or_null("Exit")
-	if exit:
-		exit.body_entered.connect(_on_exit_body_entered)
-	
 	#connect collectables
 	var collectables = level_root.get_node_or_null("Collectables")
 	if collectables:
 		for collectable in collectables.get_children():
 			collectable.collected.connect(_on_collectable_collected)
 
+func _update_instructions() -> void:
+	var template: String = LEVEL_INSTRUCTIONS.get(level, "Pass %d/%d QTES!")
+	instructions.text = template % [qtes_passed, required_qtes]
+
+func _fail_level() -> void:
+	level_timer.stop()
+	_set_player_can_move(false)
+	#Put gameover scene here
+	_load_level.call_deferred(level)
+
+#-----------------------
+# Process
+#-----------------------
+func _process(delta: float) -> void:
+	var time_left: float = max(level_timer.time_left, 0.0)
+	var minutes: int = int(time_left) / 60
+	var seconds: int = int(time_left) % 60
+	timer_label.text = "%02d:%02d" % [minutes, seconds]
+
 #-----------------------
 # SIGNAL HANDLERS
 #-----------------------
 
-func _on_exit_body_entered(body: Node2D) -> void:
-	if body.name == "Player":
+func _on_level_timer_timeout() -> void:
+	if qtes_passed >= required_qtes:
 		level += 1
-		body.can_move = false
+		_set_player_can_move(false)
 		_load_level.call_deferred(level)
+	else:
+		_fail_level()
 
 func _on_collectable_collected() -> void:
 	_set_player_can_move(false)
@@ -61,6 +93,11 @@ func _on_collectable_collected() -> void:
 
 func _on_qte_sequence_finished(passed: bool) -> void:
 	_set_player_can_move(true)
+	if passed:
+		qtes_passed += 1
+		_update_instructions()
+	else:
+		_fail_level()
 
 func _set_player_can_move(value: bool) -> void:
 	if current_level_root:

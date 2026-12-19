@@ -9,8 +9,8 @@ signal finished(success)
 
 @export var keyString: String = "Q"
 @export var keyCode: Key = KEY_Q
-@export var eventDuration:= .8
-@export var displayDuration:= .5
+@export var eventDuration:= 1
+@export var displayDuration:= 1
 
 var tween: Tween
 var success = false

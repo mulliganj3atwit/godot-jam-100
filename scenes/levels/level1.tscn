@@ -3,18 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://k5khlw1lrgr6" path="res://scenes/player.tscn" id="1_x6ivy"]
 [ext_resource type="PackedScene" uid="uid://cpkk7lwyv443c" path="res://scenes/collectable.tscn" id="2_4tcl0"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_83ld5"]
-size = Vector2(55, 646)
-
 [node name="LevelRoot" type="Node2D" unique_id=1404369781]
-
-[node name="Exit" type="Area2D" parent="." unique_id=218464487]
-position = Vector2(1043, 582)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=1166155887]
-position = Vector2(79.5, -259)
-shape = SubResource("RectangleShape2D_83ld5")
 
 [node name="Player" parent="." unique_id=347898811 instance=ExtResource("1_x6ivy")]
 position = Vector2(584, 302)
@@ -22,4 +11,10 @@ position = Vector2(584, 302)
 [node name="Collectables" type="Node2D" parent="." unique_id=1244922460]
 
 [node name="Collectable" parent="Collectables" unique_id=1548169914 instance=ExtResource("2_4tcl0")]
-position = Vector2(823, 324)
+position = Vector2(876, 289)
+
+[node name="Collectable2" parent="Collectables" unique_id=1662174154 instance=ExtResource("2_4tcl0")]
+position = Vector2(836, 389)
+
+[node name="Collectable3" parent="Collectables" unique_id=2049640131 instance=ExtResource("2_4tcl0")]
+position = Vector2(811, 193)

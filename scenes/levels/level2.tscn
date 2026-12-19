@@ -3,18 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://k5khlw1lrgr6" path="res://scenes/player.tscn" id="1_oblk4"]
 [ext_resource type="PackedScene" uid="uid://cpkk7lwyv443c" path="res://scenes/collectable.tscn" id="2_a3cud"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_e0cvd"]
-size = Vector2(55, 646)
-
 [node name="LevelRoot" type="Node2D" unique_id=1170415025]
-
-[node name="Exit" type="Area2D" parent="." unique_id=1614589877]
-position = Vector2(1043, 582)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=1191992240]
-position = Vector2(79.5, -259)
-shape = SubResource("RectangleShape2D_e0cvd")
 
 [node name="Collectables" type="Node2D" parent="." unique_id=328844839]
 

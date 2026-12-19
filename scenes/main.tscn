@@ -12,3 +12,28 @@ script = ExtResource("1_sugp2")
 [node name="QTELayer" type="CanvasLayer" parent="." unique_id=514317522]
 
 [node name="QteScene" parent="QTELayer" unique_id=2055276020 instance=ExtResource("3_sugp2")]
+
+[node name="HUDLayer" type="CanvasLayer" parent="." unique_id=910252649]
+layer = 2
+
+[node name="TimerLabel" type="Label" parent="HUDLayer" unique_id=367038382]
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+
+[node name="Instructions" type="Label" parent="HUDLayer" unique_id=1390876346]
+custom_minimum_size = Vector2(10, 5)
+offset_left = 5.0
+offset_top = 4.0
+offset_right = 45.0
+offset_bottom = 27.0
+
+[node name="LevelTimer" type="Timer" parent="." unique_id=1261430522]
+wait_time = 60.0
+one_shot = true
