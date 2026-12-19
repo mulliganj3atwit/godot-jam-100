@@ -7,3 +7,5 @@
 script = ExtResource("1_sugp2")
 
 [node name="LevelRoot" parent="." unique_id=1404369781 instance=ExtResource("4_jyhfs")]
+
+[node name="QTELayer" type="CanvasLayer" parent="." unique_id=514317522]
