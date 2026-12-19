@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://ch1qtl40l7bpn"]
+
+[ext_resource type="Script" uid="uid://bu2n63c4dh266" path="res://scripts/qte.gd" id="1_dbj1j"]
+[ext_resource type="Shader" uid="uid://bk03d4wlgly0i" path="res://assets/shaders/qte.gdshader" id="1_tmbk4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4wtxq"]
+resource_local_to_scene = true
+shader = ExtResource("1_tmbk4")
+shader_parameter/primary_color = Color(0, 1, 0, 1)
+shader_parameter/second_color = Color(1, 0.98333335, 0, 1)
+shader_parameter/third_color = Color(1, 0, 0, 1)
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/unfilled_color = Color(0.443, 0.443, 0.443, 1)
+shader_parameter/value = 1.0
+shader_parameter/smooth_ = 0.005
+shader_parameter/width_in = 0.78
+shader_parameter/width_out = 0.95
+shader_parameter/border_width = 0.03
+
+[node name="Qte" type="Control" unique_id=1310532801]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dbj1j")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1972961882]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_4wtxq")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="KeyLabel" type="Label" parent="ColorRect" unique_id=23339547]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -34.5
+offset_right = 20.0
+offset_bottom = 34.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 50
+text = "Q"
+
+[node name="SuccessLabel" type="Label" parent="ColorRect" unique_id=803916613]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -124.0
+offset_right = 96.0
+offset_bottom = -55.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 50
+text = "Success"
