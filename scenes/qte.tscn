@@ -58,7 +58,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 50
-text = "Q"
 
 [node name="SuccessLabel" type="Label" parent="ColorRect" unique_id=803916613]
 unique_name_in_owner = true
@@ -77,4 +76,3 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/outline_size = 20
 theme_override_font_sizes/font_size = 50
-text = "Success"

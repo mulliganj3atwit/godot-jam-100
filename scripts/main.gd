@@ -3,8 +3,11 @@ extends Node2D
 var level: int = 1
 var current_level_root: Node = null
 
+@onready var qte_scene: Control = $QTELayer/QteScene
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	qte_scene.sequence_finished.connect(_on_qte_sequence_finished)
 	current_level_root = get_node("LevelRoot")
 	_load_level(level)
 
@@ -38,15 +41,9 @@ func _setup_level(level_root: Node) -> void:
 	
 	#connect collectables
 	var collectables = level_root.get_node_or_null("Collectables")
-	#if collectables:
-		#for collectable in collectables.get_children():
-			#collectable.collected.connect(increase_score)
-	
-	#conect enemies
-	#var enemies = level_root.get_node_or_null("Enemies")
-	#if enemies:
-	#	for enemy in enemies.get_children():
-	#		enemy.player_died.connect(_on_player_died)
+	if collectables:
+		for collectable in collectables.get_children():
+			collectable.collected.connect(_on_collectable_collected)
 
 #-----------------------
 # SIGNAL HANDLERS
@@ -58,6 +55,17 @@ func _on_exit_body_entered(body: Node2D) -> void:
 		body.can_move = false
 		_load_level.call_deferred(level)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _on_collectable_collected() -> void:
+	_set_player_can_move(false)
+	qte_scene.start_sequence()
+
+func _on_qte_sequence_finished(passed: bool) -> void:
+	_set_player_can_move(true)
+
+func _set_player_can_move(value: bool) -> void:
+	if current_level_root:
+		var player = current_level_root.get_node_or_null("Player")
+		if player:
+			player.can_move = value
+			if not value:
+				player.velocity = Vector2.ZERO

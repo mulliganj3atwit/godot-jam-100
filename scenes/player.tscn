@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://k5khlw1lrgr6"]
 
 [ext_resource type="Script" uid="uid://dsvvc1ipnf18h" path="res://scripts/player.gd" id="1_g2els"]
-[ext_resource type="Texture2D" uid="uid://cbgqq1wpfbqjx" path="res://Assets/NPCForwardWhite.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://cbgqq1wpfbqjx" path="res://assets/images/NPCForwardWhite.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://bjk1ceiy5ajwj" path="res://assets/images/NPCRightWhite.png" id="3_qhqgy"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3ugxh"]
 radius = 13.0
@@ -14,21 +15,29 @@ animations = [{
 "texture": ExtResource("2_g2els")
 }],
 "loop": 1,
-"name": &"new_animation",
+"name": &"Front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qhqgy")
+}],
+"loop": 1,
+"name": &"Side",
 "speed": 5.0
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=347898811]
-position = Vector2(1, 0)
 motion_mode = 1
 script = ExtResource("1_g2els")
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1090545731]
+position = Vector2(1, 0)
 shape = SubResource("CapsuleShape2D_3ugxh")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=522147359]
 texture_filter = 1
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_81nj5")
-animation = &"new_animation"
+animation = &"Front"

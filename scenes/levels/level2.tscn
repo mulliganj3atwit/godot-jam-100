@@ -8,10 +8,6 @@ size = Vector2(55, 646)
 
 [node name="LevelRoot" type="Node2D" unique_id=1170415025]
 
-[node name="Player" parent="." unique_id=347898811 instance=ExtResource("1_oblk4")]
-position = Vector2(579, 268)
-scale = Vector2(0.3, 0.3)
-
 [node name="Exit" type="Area2D" parent="." unique_id=1614589877]
 position = Vector2(1043, 582)
 metadata/_edit_group_ = true
@@ -33,3 +29,6 @@ position = Vector2(968, 331)
 
 [node name="Collectable4" parent="Collectables" unique_id=1438488335 instance=ExtResource("2_a3cud")]
 position = Vector2(921, 233)
+
+[node name="Player" parent="." unique_id=347898811 instance=ExtResource("1_oblk4")]
+position = Vector2(566, 312)

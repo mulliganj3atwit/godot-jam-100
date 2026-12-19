@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://fe3u6uey84ek"]
 
 [ext_resource type="Script" uid="uid://bub4y5q66p2f1" path="res://scripts/main.gd" id="1_sugp2"]
-[ext_resource type="PackedScene" uid="uid://3x0446wfub2l" path="res://scenes/levels/Level1.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://bqdv67qmhuc88" path="res://scenes/qte_scene.tscn" id="3_sugp2"]
+[ext_resource type="PackedScene" uid="uid://xposx56lp7ih" path="res://scenes/levels/Level1.tscn" id="4_jyhfs"]
 
 [node name="Main" type="Node2D" unique_id=1404995207]
 script = ExtResource("1_sugp2")
@@ -9,3 +10,5 @@ script = ExtResource("1_sugp2")
 [node name="LevelRoot" parent="." unique_id=1404369781 instance=ExtResource("4_jyhfs")]
 
 [node name="QTELayer" type="CanvasLayer" parent="." unique_id=514317522]
+
+[node name="QteScene" parent="QTELayer" unique_id=2055276020 instance=ExtResource("3_sugp2")]
