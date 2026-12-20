@@ -18,6 +18,7 @@ const LEVEL_INSTRUCTIONS: Dictionary = {
 @onready var level_timer: Timer = $LevelTimer
 @onready var instructions: Label = $HUDLayer/Instructions
 @onready var day_night_timer: Sprite2D = $HUDLayer/DayNightTimer
+@onready var game_over: Control = $HUDLayer/GameOver
 
 
 # Called when the node enters the scene tree for the first time.
@@ -97,7 +98,7 @@ func _on_level_timer_timeout() -> void:
 		_set_player_can_move(false)
 		_load_level.call_deferred(level)
 	else:
-		_fail_level()
+		trigger_game_over()
 
 func _on_collectable_collected() -> void:
 	_set_player_can_move(false)
@@ -108,8 +109,6 @@ func _on_qte_sequence_finished(passed: bool) -> void:
 	if passed:
 		qtes_passed += 1
 		_update_instructions()
-	else:
-		_fail_level()
 
 func _set_player_can_move(value: bool) -> void:
 	if current_level_root:
@@ -118,3 +117,7 @@ func _set_player_can_move(value: bool) -> void:
 			player.can_move = value
 			if not value:
 				player.velocity = Vector2.ZERO
+
+func trigger_game_over() -> void:
+	game_over.show()
+	get_tree().paused = true

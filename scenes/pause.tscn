@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://c5gaoh5tmlp11"]
+
+[ext_resource type="Script" uid="uid://dxpcywb87uw7a" path="res://scripts/pause.gd" id="1_f1d2v"]
+
+[node name="Pause" type="Control" unique_id=1031532331]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f1d2v")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=161150945]
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 654.0
+color = Color(0, 0, 0, 0.6862745)
+
+[node name="Label" type="Label" parent="." unique_id=1812273769]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -143.0
+offset_top = -121.0
+offset_right = 115.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 45
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_group_ = true
+
+[node name="ResumeButton" type="Button" parent="." unique_id=1041165435]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 288.0
+offset_right = 617.0
+offset_bottom = 332.0
+text = "RESUME"
+metadata/_edit_group_ = true
+
+[node name="QuitButton" type="Button" parent="." unique_id=798919287]
+layout_mode = 0
+offset_left = 502.0
+offset_top = 348.0
+offset_right = 616.0
+offset_bottom = 392.0
+text = "QUIT"
+metadata/_edit_group_ = true
+
+[connection signal="pressed" from="ResumeButton" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

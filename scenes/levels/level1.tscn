@@ -48,10 +48,4 @@ position = Vector2(479, 308)
 [node name="Collectables" type="Node2D" parent="." unique_id=1244922460]
 
 [node name="Collectable" parent="Collectables" unique_id=1548169914 instance=ExtResource("2_4tcl0")]
-position = Vector2(725, 322)
-
-[node name="Collectable2" parent="Collectables" unique_id=1662174154 instance=ExtResource("2_4tcl0")]
-position = Vector2(690, 433)
-
-[node name="Collectable3" parent="Collectables" unique_id=2049640131 instance=ExtResource("2_4tcl0")]
-position = Vector2(700, 220)
+position = Vector2(588, 310)

@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://bqdv67qmhuc88" path="res://scenes/qte_scene.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://xposx56lp7ih" path="res://scenes/levels/Level1.tscn" id="4_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://tsc288e1xutw" path="res://assets/images/day-night-timer.png" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://cnnpurscos78c" path="res://scenes/game_over.tscn" id="5_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://c5gaoh5tmlp11" path="res://scenes/pause.tscn" id="6_tefeu"]
 
 [node name="Main" type="Node2D" unique_id=1404995207]
 script = ExtResource("1_sugp2")
@@ -22,11 +24,13 @@ texture_filter = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 23.0
+offset_left = 470.0
+offset_top = 122.0
+offset_right = 510.0
+offset_bottom = 164.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 30
+metadata/_edit_group_ = true
 
 [node name="Instructions" type="Label" parent="HUDLayer" unique_id=1390876346]
 custom_minimum_size = Vector2(10, 5)
@@ -37,10 +41,16 @@ offset_bottom = 27.0
 
 [node name="DayNightTimer" type="Sprite2D" parent="HUDLayer" unique_id=845586216]
 texture_filter = 1
-position = Vector2(1088.75, 58)
+position = Vector2(1065, 68)
 scale = Vector2(3.609375, 3.375)
 texture = ExtResource("4_tbgi4")
 
+[node name="GameOver" parent="HUDLayer" unique_id=1996998316 instance=ExtResource("5_tbgi4")]
+visible = false
+
+[node name="Pause" parent="HUDLayer" unique_id=1031532331 instance=ExtResource("6_tefeu")]
+visible = false
+
 [node name="LevelTimer" type="Timer" parent="." unique_id=1261430522]
-wait_time = 60.0
+wait_time = 5.0
 one_shot = true

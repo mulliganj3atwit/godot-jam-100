@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cnnpurscos78c"]
+
+[ext_resource type="Script" uid="uid://bk07pw1f16nok" path="res://scripts/game_over.gd" id="1_xeevv"]
+
+[node name="GameOver" type="Control" unique_id=1996998316]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xeevv")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1306212041]
+layout_mode = 0
+offset_right = 1154.0
+offset_bottom = 654.0
+color = Color(0, 0, 0, 0.90588236)
+
+[node name="Label" type="Label" parent="." unique_id=610841491]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -143.0
+offset_top = -121.0
+offset_right = 115.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 45
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_group_ = true
+
+[node name="RetryButton" type="Button" parent="." unique_id=693656976]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 288.0
+offset_right = 617.0
+offset_bottom = 332.0
+text = "RETRY"
+metadata/_edit_group_ = true
+
+[node name="QuitButton" type="Button" parent="." unique_id=810092458]
+layout_mode = 0
+offset_left = 502.0
+offset_top = 348.0
+offset_right = 616.0
+offset_bottom = 392.0
+text = "QUIT"
+metadata/_edit_group_ = true
+
+[connection signal="pressed" from="RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

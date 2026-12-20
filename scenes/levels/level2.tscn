@@ -43,16 +43,7 @@ shape = SubResource("RectangleShape2D_2p574")
 [node name="Collectables" type="Node2D" parent="." unique_id=328844839]
 
 [node name="Collectable" parent="Collectables" unique_id=1548169914 instance=ExtResource("2_a3cud")]
-position = Vector2(726, 451)
-
-[node name="Collectable2" parent="Collectables" unique_id=1260527320 instance=ExtResource("2_a3cud")]
-position = Vector2(685, 235)
-
-[node name="Collectable3" parent="Collectables" unique_id=57570381 instance=ExtResource("2_a3cud")]
-position = Vector2(704, 359)
-
-[node name="Collectable4" parent="Collectables" unique_id=1438488335 instance=ExtResource("2_a3cud")]
-position = Vector2(767, 289)
+position = Vector2(694, 315)
 
 [node name="Player" parent="." unique_id=347898811 instance=ExtResource("1_oblk4")]
 position = Vector2(566, 312)
