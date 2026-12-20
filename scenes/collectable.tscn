@@ -1,33 +1,58 @@
 [gd_scene format=3 uid="uid://cpkk7lwyv443c"]
 
 [ext_resource type="Script" uid="uid://cq6b46kmrp3se" path="res://scripts/collectable.gd" id="1_llfh3"]
-[ext_resource type="Texture2D" uid="uid://bt0ep7twiy5jx" path="res://assets/images/drinking-water.png" id="2_llfh3"]
+[ext_resource type="Texture2D" uid="uid://dpw2tctl68atj" path="res://icon.svg" id="1_ti8a4"]
+[ext_resource type="Texture2D" uid="uid://diuvdyj5aovae" path="res://assets/images/NPCForwardBrown.png" id="2_ftjwp"]
+[ext_resource type="Texture2D" uid="uid://fsllrhfrotfx" path="res://assets/images/NPCForwardgrey.png" id="3_cy7d5"]
+[ext_resource type="Texture2D" uid="uid://cbgqq1wpfbqjx" path="res://assets/images/NPCForwardWhite.png" id="5_7jhkb"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_llfh3"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_llfh3")
+"texture": ExtResource("2_ftjwp")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"BrownChicken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_cy7d5")
+}],
+"loop": 1,
+"name": &"GrayChicken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ti8a4")
+}],
+"loop": 1,
+"name": &"Nest",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_7jhkb")
+}],
+"loop": 1,
+"name": &"WhiteChicken",
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_dnya4"]
-size = Vector2(32, 32)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tx5wa"]
 
 [node name="Collectable" type="Area2D" unique_id=1548169914]
 script = ExtResource("1_llfh3")
-metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1782577002]
 texture_filter = 1
-scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_llfh3")
+animation = &"WhiteChicken"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=689599924]
-shape = SubResource("RectangleShape2D_dnya4")
+shape = SubResource("RectangleShape2D_tx5wa")
 
 [node name="Timer" type="Timer" parent="." unique_id=2130877179]
 

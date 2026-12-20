@@ -2,6 +2,7 @@ extends Node2D
 
 var level: int = 1
 var completed_cycles: int = 0
+var max_cycles: int = 4
 var current_level_root: Node = null
 var qtes_passed: int = 0
 @export var base_required_qtes: int = 1
@@ -9,8 +10,15 @@ var qtes_passed: int = 0
 var required_qtes: int = 1
 
 const LEVEL_INSTRUCTIONS: Dictionary = {
-	1: "Lay %d/%d eggs before the time runs out!",
-	2: "Convince your fellow chickens to join your revolution: %d/%d"
+	1: "The Farmer demands %d/%d eggs before the time runs out!
+	Press E over nest to lay eggs",
+	2: "Convince your fellow chickens to join your revolution: %d/%d
+	Press E next to chickens to convert"
+}
+
+const LEVEL_COLLECTABLE_ANIMS: Dictionary = {
+	1: "Nest",
+	2: "Chicken"
 }
 
 @onready var qte_scene: Control = $QTELayer/QteScene
@@ -37,9 +45,13 @@ func _load_level(level_number: int) -> void:
 	if current_level_root:
 		current_level_root.queue_free()
 	
+	if completed_cycles >= max_cycles:
+		get_tree().change_scene_to_file("res://scenes/credits.tscn")
+	
 	if level_number >= 3:
 		level_number = 1
 		level = 1
+	else:
 		completed_cycles += 1
 	
 	qtes_passed = 0
@@ -57,11 +69,17 @@ func _load_level(level_number: int) -> void:
 	
 
 func _setup_level(level_root: Node) -> void:
+	var anim_name: String = LEVEL_COLLECTABLE_ANIMS.get(level, "default")
+	
 	#connect collectables
 	var collectables = level_root.get_node_or_null("Collectables")
 	if collectables:
 		for collectable in collectables.get_children():
 			collectable.collected.connect(_on_collectable_collected)
+			
+			var animated_sprite = collectable.get_node_or_null("AnimatedSprite2D")
+			if animated_sprite:
+				animated_sprite.play(anim_name)
 
 func _update_instructions() -> void:
 	var template: String = LEVEL_INSTRUCTIONS.get(level, "Pass %d/%d QTES!")

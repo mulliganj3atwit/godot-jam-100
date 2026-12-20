@@ -25,7 +25,6 @@ func _on_timer_timeout() -> void:
 		return
 	
 	var random_key = POSSIBLE_KEYS.pick_random()
-	print("Picked key: ", random_key.keyString)
 	
 	var keyNode = QTE.instantiate()
 	keyNode.finished.connect(_on_key_finished)

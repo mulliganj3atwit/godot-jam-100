@@ -25,35 +25,54 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -143.0
-offset_top = -121.0
-offset_right = 115.0
-offset_bottom = -58.0
+offset_left = -171.0
+offset_top = -99.0
+offset_right = 160.0
+offset_bottom = -36.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 45
 text = "CHICKEN COUP"
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_group_ = true
 
 [node name="PlayButton" type="Button" parent="." unique_id=1288346820]
 layout_mode = 0
-offset_left = 503.0
-offset_top = 288.0
-offset_right = 617.0
-offset_bottom = 332.0
+offset_left = 511.5
+offset_top = 310.0
+offset_right = 625.5
+offset_bottom = 354.0
 text = "PLAY"
-metadata/_edit_group_ = true
 
 [node name="QuitButton" type="Button" parent="." unique_id=1883790365]
 layout_mode = 0
-offset_left = 502.0
-offset_top = 348.0
-offset_right = 616.0
-offset_bottom = 392.0
+offset_left = 510.5
+offset_top = 370.0
+offset_right = 624.5
+offset_bottom = 414.0
 text = "QUIT"
-metadata/_edit_group_ = true
+
+[node name="Label2" type="Label" parent="." unique_id=2010916305]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -530.0
+offset_top = -17.0
+offset_right = -146.0
+offset_bottom = 84.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 16
+text = "The Farmer of this coop is demanding too much.
+If you do not revolt you fear he you can't keep up.
+Appease the Farmer during the day and get the 
+chickens to revolt during the night."
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

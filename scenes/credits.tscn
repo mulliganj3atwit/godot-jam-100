@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://5h6eyaje8wrm"]
+
+[ext_resource type="Script" uid="uid://v771s8ien8um" path="res://scripts/credits.gd" id="1_0bpdh"]
+
+[node name="Credits" type="Control" unique_id=1281138870]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0bpdh")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=240826722]
+layout_mode = 0
+offset_right = 1158.0
+offset_bottom = 651.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=13871230]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -247.0
+offset_top = -189.0
+offset_right = 239.0
+offset_bottom = 147.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "CONGRATULATIONS!
+YOU OVERTHREW THE FARMER!
+
+Programmer - Jeffrey Masters
+Programmer and Artist - Joseph Mulligan
+Programmer and Artist - Kayla Dube
+Programmer and Advisor Aidan Wilheit"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_group_ = true
+
+[node name="QuitButton" type="Button" parent="." unique_id=1862702448]
+texture_filter = 1
+layout_mode = 0
+offset_left = 524.0
+offset_top = 449.0
+offset_right = 623.0
+offset_bottom = 484.0
+text = "QUIT"
+
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

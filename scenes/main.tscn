@@ -33,6 +33,7 @@ theme_override_font_sizes/font_size = 30
 metadata/_edit_group_ = true
 
 [node name="Instructions" type="Label" parent="HUDLayer" unique_id=1390876346]
+texture_filter = 1
 custom_minimum_size = Vector2(10, 5)
 offset_left = 5.0
 offset_top = 4.0
@@ -52,5 +53,5 @@ visible = false
 visible = false
 
 [node name="LevelTimer" type="Timer" parent="." unique_id=1261430522]
-wait_time = 5.0
+wait_time = 60.0
 one_shot = true
