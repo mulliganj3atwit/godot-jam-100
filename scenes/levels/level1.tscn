@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://xposx56lp7ih"]
 
-[ext_resource type="Texture2D" uid="uid://oyk4mcugaq75" path="res://assets/images/base-coop.png" id="1_x4si1"]
+[ext_resource type="Texture2D" uid="uid://oyk4mcugaq75" path="res://Assets/images/base-coop.png" id="1_x4si1"]
 [ext_resource type="PackedScene" uid="uid://k5khlw1lrgr6" path="res://scenes/player.tscn" id="1_x6ivy"]
 [ext_resource type="PackedScene" uid="uid://cpkk7lwyv443c" path="res://scenes/collectable.tscn" id="2_4tcl0"]
 
@@ -23,7 +23,7 @@ texture = ExtResource("1_x4si1")
 metadata/_edit_group_ = true
 
 [node name="Border" type="StaticBody2D" parent="BaseCoop" unique_id=1478418241]
-position = Vector2(-379, -274)
+position = Vector2(-382, -273)
 disable_mode = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BaseCoop/Border" unique_id=78154731]
@@ -42,10 +42,10 @@ shape = SubResource("RectangleShape2D_fh0io")
 position = Vector2(378.75, 514)
 shape = SubResource("RectangleShape2D_fh0io")
 
-[node name="Player" parent="." unique_id=347898811 instance=ExtResource("1_x6ivy")]
-position = Vector2(479, 308)
-
 [node name="Collectables" type="Node2D" parent="." unique_id=1244922460]
 
 [node name="Collectable" parent="Collectables" unique_id=1548169914 instance=ExtResource("2_4tcl0")]
 position = Vector2(588, 310)
+
+[node name="Player" parent="." unique_id=347898811 instance=ExtResource("1_x6ivy")]
+position = Vector2(479, 308)

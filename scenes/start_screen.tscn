@@ -67,8 +67,7 @@ offset_bottom = 84.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 16
-text = "The Farmer of this coop is demanding too much.
-If you do not revolt you fear he you can't keep up.
+text = "Your time is here. The Butcher is coming!
 Appease the Farmer during the day and get the 
 chickens to revolt during the night."
 horizontal_alignment = 1

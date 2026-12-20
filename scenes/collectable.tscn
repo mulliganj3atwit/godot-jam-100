@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cpkk7lwyv443c"]
 
 [ext_resource type="Script" uid="uid://cq6b46kmrp3se" path="res://scripts/collectable.gd" id="1_llfh3"]
-[ext_resource type="Texture2D" uid="uid://dpw2tctl68atj" path="res://icon.svg" id="1_ti8a4"]
-[ext_resource type="Texture2D" uid="uid://diuvdyj5aovae" path="res://assets/images/NPCForwardBrown.png" id="2_ftjwp"]
-[ext_resource type="Texture2D" uid="uid://fsllrhfrotfx" path="res://assets/images/NPCForwardgrey.png" id="3_cy7d5"]
-[ext_resource type="Texture2D" uid="uid://cbgqq1wpfbqjx" path="res://assets/images/NPCForwardWhite.png" id="5_7jhkb"]
+[ext_resource type="Texture2D" uid="uid://diuvdyj5aovae" path="res://Assets/images/NPCForwardBrown.png" id="2_ftjwp"]
+[ext_resource type="Texture2D" uid="uid://fsllrhfrotfx" path="res://Assets/images/NPCForwardgrey.png" id="3_cy7d5"]
+[ext_resource type="Texture2D" uid="uid://dv8q212bguvao" path="res://Assets/images/nest.png" id="4_ftjwp"]
+[ext_resource type="Texture2D" uid="uid://cbgqq1wpfbqjx" path="res://Assets/images/NPCForwardWhite.png" id="5_7jhkb"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_llfh3"]
 animations = [{
@@ -18,6 +18,14 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("2_ftjwp")
+}],
+"loop": 1,
+"name": &"Chicken",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("3_cy7d5")
 }],
 "loop": 1,
@@ -26,7 +34,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_ti8a4")
+"texture": ExtResource("4_ftjwp")
 }],
 "loop": 1,
 "name": &"Nest",
@@ -49,7 +57,7 @@ script = ExtResource("1_llfh3")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1782577002]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_llfh3")
-animation = &"WhiteChicken"
+animation = &"Chicken"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=689599924]
 shape = SubResource("RectangleShape2D_tx5wa")

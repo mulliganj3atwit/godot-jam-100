@@ -2,10 +2,19 @@
 
 [ext_resource type="Script" uid="uid://bub4y5q66p2f1" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://bqdv67qmhuc88" path="res://scenes/qte_scene.tscn" id="3_sugp2"]
-[ext_resource type="PackedScene" uid="uid://xposx56lp7ih" path="res://scenes/levels/Level1.tscn" id="4_jyhfs"]
-[ext_resource type="Texture2D" uid="uid://tsc288e1xutw" path="res://assets/images/day-night-timer.png" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://xposx56lp7ih" path="res://scenes/levels/level1.tscn" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://tsc288e1xutw" path="res://Assets/images/day-night-timer.png" id="4_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://ktdfod2v3ryq" path="res://Assets/images/hiding-timer.png" id="5_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://cnnpurscos78c" path="res://scenes/game_over.tscn" id="5_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://c5gaoh5tmlp11" path="res://scenes/pause.tscn" id="6_tefeu"]
+[ext_resource type="Texture2D" uid="uid://hivj22ovmiks" path="res://Assets/images/food-trough.png" id="8_85g3d"]
+[ext_resource type="Texture2D" uid="uid://bt0ep7twiy5jx" path="res://Assets/images/drinking-water.png" id="9_choun"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_85g3d"]
+size = Vector2(74, 28)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_choun"]
+size = Vector2(82, 51)
 
 [node name="Main" type="Node2D" unique_id=1404995207]
 script = ExtResource("1_sugp2")
@@ -42,15 +51,40 @@ offset_bottom = 27.0
 
 [node name="DayNightTimer" type="Sprite2D" parent="HUDLayer" unique_id=845586216]
 texture_filter = 1
-position = Vector2(1065, 68)
+position = Vector2(1039, 78)
 scale = Vector2(3.609375, 3.375)
 texture = ExtResource("4_tbgi4")
 
 [node name="GameOver" parent="HUDLayer" unique_id=1996998316 instance=ExtResource("5_tbgi4")]
 visible = false
 
+[node name="HidingTimer" type="Sprite2D" parent="HUDLayer" unique_id=653811904]
+position = Vector2(1034, 76)
+scale = Vector2(6.851564, 3.5000002)
+texture = ExtResource("5_o6xl0")
+
 [node name="Pause" parent="HUDLayer" unique_id=1031532331 instance=ExtResource("6_tefeu")]
 visible = false
+
+[node name="FoodTrough" type="Sprite2D" parent="HUDLayer" unique_id=1834046869]
+position = Vector2(691, 504)
+texture = ExtResource("8_85g3d")
+
+[node name="Area2D" type="Area2D" parent="HUDLayer/FoodTrough" unique_id=1776869760]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HUDLayer/FoodTrough/Area2D" unique_id=1724548417]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_85g3d")
+
+[node name="DrinkingWater" type="Sprite2D" parent="HUDLayer" unique_id=90817787]
+position = Vector2(578, 502)
+texture = ExtResource("9_choun")
+
+[node name="Area2D" type="Area2D" parent="HUDLayer/DrinkingWater" unique_id=598333919]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HUDLayer/DrinkingWater/Area2D" unique_id=359121671]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_choun")
 
 [node name="LevelTimer" type="Timer" parent="." unique_id=1261430522]
 wait_time = 60.0
