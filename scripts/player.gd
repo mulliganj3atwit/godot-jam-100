@@ -17,14 +17,19 @@ func get_input():
 func update_animation(direction: Vector2):
 	if abs(direction.x) > abs(direction.y):
 		if direction.x > 0:
-			animated_sprite_2d.play("Side")
+			animated_sprite_2d.play("SideWalk")
 			animated_sprite_2d.flip_h = false
 		else:
-			animated_sprite_2d.play("Side")
+			animated_sprite_2d.play("SideWalk")
 			animated_sprite_2d.flip_h = true
 	else:
 		if direction.y > 0:
+			animated_sprite_2d.play("FrontWalk")
+	if direction.x == 0 and direction.y == 0:
+		if animated_sprite_2d.animation == "FrontWalk":
 			animated_sprite_2d.play("Front")
+		elif animated_sprite_2d.animation == "SideWalk":
+			animated_sprite_2d.play("Side")
 		
 
 func _physics_process(delta: float) -> void:

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bub4y5q66p2f1" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://bqdv67qmhuc88" path="res://scenes/qte_scene.tscn" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://xposx56lp7ih" path="res://scenes/levels/Level1.tscn" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://tsc288e1xutw" path="res://assets/images/day-night-timer.png" id="4_tbgi4"]
 
 [node name="Main" type="Node2D" unique_id=1404995207]
 script = ExtResource("1_sugp2")
@@ -33,6 +34,12 @@ offset_left = 5.0
 offset_top = 4.0
 offset_right = 45.0
 offset_bottom = 27.0
+
+[node name="DayNightTimer" type="Sprite2D" parent="HUDLayer" unique_id=845586216]
+texture_filter = 1
+position = Vector2(1088.75, 58)
+scale = Vector2(3.609375, 3.375)
+texture = ExtResource("4_tbgi4")
 
 [node name="LevelTimer" type="Timer" parent="." unique_id=1261430522]
 wait_time = 60.0

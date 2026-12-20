@@ -1,20 +1,57 @@
 [gd_scene format=3 uid="uid://xposx56lp7ih"]
 
+[ext_resource type="Texture2D" uid="uid://oyk4mcugaq75" path="res://assets/images/base-coop.png" id="1_x4si1"]
 [ext_resource type="PackedScene" uid="uid://k5khlw1lrgr6" path="res://scenes/player.tscn" id="1_x6ivy"]
 [ext_resource type="PackedScene" uid="uid://cpkk7lwyv443c" path="res://scenes/collectable.tscn" id="2_4tcl0"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dqkch"]
+size = Vector2(66, 546)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fh0io"]
+size = Vector2(413.5, 65)
+
 [node name="LevelRoot" type="Node2D" unique_id=1404369781]
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1180454268]
+offset_right = 1153.0
+offset_bottom = 646.0
+color = Color(0, 0, 0, 1)
+
+[node name="BaseCoop" type="Sprite2D" parent="." unique_id=497557943]
+position = Vector2(585, 325)
+texture = ExtResource("1_x4si1")
+metadata/_edit_group_ = true
+
+[node name="Border" type="StaticBody2D" parent="BaseCoop" unique_id=1478418241]
+position = Vector2(-379, -274)
+disable_mode = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BaseCoop/Border" unique_id=78154731]
+position = Vector2(138, 275)
+shape = SubResource("RectangleShape2D_dqkch")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="BaseCoop/Border" unique_id=51510038]
+position = Vector2(618, 274)
+shape = SubResource("RectangleShape2D_dqkch")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="BaseCoop/Border" unique_id=560292235]
+position = Vector2(378.5, 33.5)
+shape = SubResource("RectangleShape2D_fh0io")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="BaseCoop/Border" unique_id=1646508419]
+position = Vector2(378.75, 514)
+shape = SubResource("RectangleShape2D_fh0io")
+
 [node name="Player" parent="." unique_id=347898811 instance=ExtResource("1_x6ivy")]
-position = Vector2(584, 302)
+position = Vector2(479, 308)
 
 [node name="Collectables" type="Node2D" parent="." unique_id=1244922460]
 
 [node name="Collectable" parent="Collectables" unique_id=1548169914 instance=ExtResource("2_4tcl0")]
-position = Vector2(876, 289)
+position = Vector2(725, 322)
 
 [node name="Collectable2" parent="Collectables" unique_id=1662174154 instance=ExtResource("2_4tcl0")]
-position = Vector2(836, 389)
+position = Vector2(690, 433)
 
 [node name="Collectable3" parent="Collectables" unique_id=2049640131 instance=ExtResource("2_4tcl0")]
-position = Vector2(811, 193)
+position = Vector2(700, 220)

@@ -1,9 +1,12 @@
 extends Node2D
 
 var level: int = 1
+var completed_cycles: int = 0
 var current_level_root: Node = null
 var qtes_passed: int = 0
-@export var required_qtes: int = 1
+@export var base_required_qtes: int = 1
+@export var qte_increase_per_cycle: int = 1
+var required_qtes: int = 1
 
 const LEVEL_INSTRUCTIONS: Dictionary = {
 	1: "Lay %d/%d eggs before the time runs out!",
@@ -14,6 +17,7 @@ const LEVEL_INSTRUCTIONS: Dictionary = {
 @onready var timer_label: Label = $HUDLayer/TimerLabel
 @onready var level_timer: Timer = $LevelTimer
 @onready var instructions: Label = $HUDLayer/Instructions
+@onready var day_night_timer: Sprite2D = $HUDLayer/DayNightTimer
 
 
 # Called when the node enters the scene tree for the first time.
@@ -35,8 +39,10 @@ func _load_level(level_number: int) -> void:
 	if level_number >= 3:
 		level_number = 1
 		level = 1
+		completed_cycles += 1
 	
 	qtes_passed = 0
+	required_qtes = base_required_qtes + (completed_cycles * qte_increase_per_cycle)
 	
 	# Change level
 	var level_path = "res://scenes/levels/level%s.tscn" % level_number
@@ -74,6 +80,12 @@ func _process(delta: float) -> void:
 	var minutes: int = int(time_left) / 60
 	var seconds: int = int(time_left) % 60
 	timer_label.text = "%02d:%02d" % [minutes, seconds]
+	
+	if level_timer.wait_time > 0.0:
+		var day_progress: float = 1.0 - (level_timer.time_left / level_timer.wait_time)
+		var base_rotation: float = PI if level == 2 else 0.0
+		day_night_timer.rotation = base_rotation + (day_progress * PI)
+	
 
 #-----------------------
 # SIGNAL HANDLERS
